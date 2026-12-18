@@ -285,9 +285,10 @@ table.tf select, table.tf input[type=text], table.tf input[type=date] { font-siz
         <label class="ci"><input type="radio" name="pac"> Pro</label>
         <label class="ci"><input type="radio" name="pac"> Infinity</label>
         <label class="ci"><input type="radio" name="pac"> Enterprise</label>
-        <label class="ci"><input type="radio" name="pac"> Upgrade — de qual versão:&nbsp;<input type="text" style="width:120px;display:inline-block"></label>
+        <label class="ci"><input type="radio" name="pac" id="pac-upgrade"> Upgrade — de qual versão:&nbsp;<input type="text" style="width:120px;display:inline-block"></label>
       </div>
 
+      <div id="input-dados-wrap">
       <div class="stitle">Input de dados utilizado</div>
       <div class="cg">
         <label class="ci">
@@ -333,6 +334,7 @@ table.tf select, table.tf input[type=text], table.tf input[type=date] { font-siz
         <div class="fl"><label>Pessoas</label><input type="number" placeholder="Ex: 890"></div>
       </div>
       <div class="field-hint" style="margin-top:-.5rem;margin-bottom:.5rem">Preencher sempre que houve migração, discovery ou cópia de base — a validação de integridade desse volume é conferida no Bloco F.</div>
+      </div><!-- /input-dados-wrap -->
     </div>
   </div>
 
@@ -510,6 +512,16 @@ table.tf select, table.tf input[type=text], table.tf input[type=date] { font-siz
         <label class="ri"><input type="radio" name="ac"> Sim — acessos regulares observados</label>
         <label class="ri"><input type="radio" name="ac"> Parcialmente — apenas o ponto focal com acesso recente</label>
         <label class="ri w"><input type="radio" name="ac"> Não — nenhum acesso recente verificado &nbsp;← sinal crítico de abandono</label>
+      </div>
+
+      <div class="stitle">O cliente utiliza o CPJ+ na operação?</div>
+      <div class="rg">
+        <label class="ri"><input type="radio" name="cpjplus"> Sim — CPJ+ ativo e em uso</label>
+        <label class="ri"><input type="radio" name="cpjplus"> Contratado mas sem adoção — descrever abaixo</label>
+        <label class="ri"><input type="radio" name="cpjplus"> Não contratado / não se aplica</label>
+      </div>
+      <div class="fr1" style="margin-top:.4rem">
+        <div class="fl"><textarea placeholder="Observações sobre o CPJ+ (módulos em uso, dificuldades, pendências)..."></textarea></div>
       </div>
     </div>
   </div>
@@ -734,6 +746,11 @@ const modulos = [
   { nm: 'Workflow', wf: true },
   { nm: 'Robôs de automação', obs: 'Quais estão ativos e sua adoção real' },
   { nm: 'Integrações via API', obs: 'Qual API e com qual sistema/fornecedor' },
+  { nm: 'API de protocolo' },
+  { nm: 'Protocolo de habilitações' },
+  { nm: 'Protocolo de iniciais' },
+  { nm: 'Classificação com IA' },
+  { nm: 'Safe' },
 ];
 
 const wfTipos = ['Fluxo simplificado', 'Padrão', 'Audiências', 'SPF', 'Personalizado'];
@@ -780,6 +797,12 @@ function toggleSub(chkId, subId) {
   document.getElementById(subId).style.display =
     document.getElementById(chkId).checked ? 'block' : 'none';
 }
+
+// Oculta "Input de dados" quando pacote for Upgrade
+document.querySelectorAll('input[name="pac"]').forEach(r => r.addEventListener('change', () => {
+  document.getElementById('input-dados-wrap').style.display =
+    document.getElementById('pac-upgrade').checked ? 'none' : 'block';
+}));
 
 // Backup só faz sentido em ambiente on-premise
 document.querySelectorAll('input[name="amb"]').forEach(r => r.addEventListener('change', () => {
